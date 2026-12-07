@@ -7,16 +7,16 @@ X_v=G_+(v)-G_-(v)
 =|0\rangle\langle v|+|v\rangle\langle0|.
 ```
 
-For a prepared probe $`\rho`$, guessing plus on a click gives contrast $`\operatorname{Tr}(X_v\rho)`$. Maximizing this signed coherence will suffice, even though the learner can use an idler and a general final measurement.
+For a prepared probe $`\rho`$, guessing plus on a click gives contrast $`\mathrm{Tr}(X_v\rho)`$. Maximizing this signed coherence will suffice, even though the learner can use an idler and a general final measurement.
 
 ## Converse for any one-call strategy
 
 Fix the learner's entire strategy and let $`M_s(v)`$ denote the effect on the training register for the event “guess plus” when the device has sign $`s`$. Such an effect exists by linearity and positivity of the composed preparation, interrogation and decision procedure. Write $`B_v=M_+(v)-M_-(v)`$. Both effects lie between zero and the identity, so $`-I\le B_v\le I`$. Changing $`v`$ to $`-v`$ exchanges the two devices and gives $`B_{-v}=-B_v`$.
 
-Let $`\tau_v=(|w_v\rangle\langle w_v|)^{\otimes n}`$. Equal sign priors give $`\gamma(v)=\operatorname{Tr}(B_v\tau_v)`$. Averaging this identity over the pair of directions bounds their mean contrast by
+Let $`\tau_v=(|w_v\rangle\langle w_v|)^{\otimes n}`$. Equal sign priors give $`\gamma(v)=\mathrm{Tr}(B_v\tau_v)`$. Averaging this identity over the pair of directions bounds their mean contrast by
 
 ```math
-\frac12\operatorname{Tr}\!\big[B_v(\tau_v-\tau_{-v})\big]
+\frac12\mathrm{Tr}\!\big[B_v(\tau_v-\tau_{-v})\big]
 \le\frac12\|\tau_v-\tau_{-v}\|_1.
 ```
 

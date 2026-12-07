@@ -18,23 +18,23 @@ A classical record alone therefore attains half the contrast of a two-level quan
 
 ### Upper bound
 
-Write $`P=I-|0\rangle\langle0|`$ for the signal projector. For one specimen, the part of the training state that changes sign under $`v\mapsto-v`$ is $`\sqrt{p(1-p)}X_v`$, where $`X_v=|0\rangle\langle v|+|v\rangle\langle0|`$. Average the contrast $`\operatorname{Tr}[X_v\Phi(|w_v\rangle\langle w_v|)]`$ over all directions and their relative phases. In the expansion for a Kraus operator $`K`$, the terms with a factor $`e^{2i\theta}`$ or its conjugate disappear. Using $`\mathbb E_v|v\rangle\langle v|=P/d`$ on the remaining terms gives
+Write $`P=I-|0\rangle\langle0|`$ for the signal projector. For one specimen, the part of the training state that changes sign under $`v\mapsto-v`$ is $`\sqrt{p(1-p)}X_v`$, where $`X_v=|0\rangle\langle v|+|v\rangle\langle0|`$. Average the contrast $`\mathrm{Tr}[X_v\Phi(|w_v\rangle\langle w_v|)]`$ over all directions and their relative phases. In the expansion for a Kraus operator $`K`$, the terms with a factor $`e^{2i\theta}`$ or its conjugate disappear. Using $`\mathbb E_v|v\rangle\langle v|=P/d`$ on the remaining terms gives
 
 ```math
 \frac{\mathbb E_v\gamma(v)}{\gamma_{\rm Q}}
-=\frac{1}{d}\operatorname{Re}\sum_K
+=\frac{1}{d}\mathrm{Re}\sum_K
 \langle0|K|0\rangle\,
-\overline{\operatorname{Tr}(PKP)} .
+\overline{\mathrm{Tr}(PKP)} .
 ```
 
 For each $`K`$, let $`S`$ be its range, $`Q`$ the projector onto $`S`$, $`r=\dim S\le D`$, and $`u=\langle0|Q|0\rangle`$. Cauchy–Schwarz gives
 
 ```math
 |\langle0|K|0\rangle|\le\sqrt u\,\|K|0\rangle\|,\qquad
-|\operatorname{Tr}(PKP)|\le\sqrt{r-u}\,\|KP\|_{\rm HS}.
+|\mathrm{Tr}(PKP)|\le\sqrt{r-u}\,\|KP\|_{\rm HS}.
 ```
 
-For the second inequality, $`\operatorname{Tr}(PKP)=\langle QP,KP\rangle_{\rm HS}`$ and $`\|QP\|_{\rm HS}^2=r-u`$. Trace preservation gives $`\sum_K\|K|0\rangle\|^2=1`$ and $`\sum_K\|KP\|_{\rm HS}^2=d`$. A second Cauchy–Schwarz inequality, this time on the Kraus sum, shows that
+For the second inequality, $`\mathrm{Tr}(PKP)=\langle QP,KP\rangle_{\rm HS}`$ and $`\|QP\|_{\rm HS}^2=r-u`$. Trace preservation gives $`\sum_K\|K|0\rangle\|^2=1`$ and $`\sum_K\|KP\|_{\rm HS}^2=d`$. A second Cauchy–Schwarz inequality, this time on the Kraus sum, shows that
 
 ```math
 \frac{\mathbb E_v\gamma(v)}{\gamma_{\rm Q}}\le
@@ -76,7 +76,7 @@ Indeed, the gap from the paired bound is nonnegative at every direction. If its 
 The $`+1`$ eigenspace of $`X_v`$ is the line spanned by $`|g_{+,v}\rangle=(|0\rangle+|v\rangle)/\sqrt2`$. Therefore the output of $`\Phi`$ on $`|h_+(v)\rangle`$ is the pure state $`|g_{+,v}\rangle`$. Every Kraus operator consequently obeys
 
 ```math
-K|h_+(v)\rangle\ \in\ \operatorname{span}\{|0\rangle+|v\rangle\}.
+K|h_+(v)\rangle\ \in\ \mathrm{span}\{|0\rangle+|v\rangle\}.
 ```
 
 Choose a Kraus operator that is nonzero on the promised training support. Such an operator acts nontrivially on at least one $`h_+(v)`$. To see this, each sector $`|v\rangle^{\otimes k}`$ has a nonzero coefficient in $`h_+(v)`$. A phase average of $`h_+(e^{i\theta}v)`$ against $`e^{-ik\theta}`$ extracts that sector. The powers $`|v\rangle^{\otimes k}`$ span the symmetric tensors in degree $`k`$ by polarization. Thus the vectors $`h_+(v)`$ span the whole training support.

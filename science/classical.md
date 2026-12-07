@@ -13,18 +13,18 @@ X_{m_x}=|0\rangle\langle m_x|+|m_x\rangle\langle0|.
 For any fresh probe-idler state $`\rho`$, the differences of the two subnormalized idler states are $`T`$ on a click and $`-T`$ on silence, where
 
 ```math
-T=\operatorname{Tr}_{\rm probe}[(X_{m_x}\otimes I)\rho].
+T=\mathrm{Tr}_{\rm probe}[(X_{m_x}\otimes I)\rho].
 ```
 
 The optimal conditional contrast is the trace distance of the two output states. The two classical blocks give $`\|T\|_1`$. By trace-norm duality, testing $`T`$ against any Hermitian contraction on the idler gives an expectation of $`X_{m_x}`$ tensored with that contraction. Its magnitude is at most $`\|X_{m_x}\|_\infty=\|m_x\|`$. If $`m_x\ne0`$, the balanced probe $`(|0\rangle+|u_x\rangle)/\sqrt2`$ with $`u_x=m_x/\|m_x\|`$ attains the bound with a click-only decision. If $`m_x=0`$, each strategy has zero conditional contrast.
 
-Thus classical optimization is precisely the estimation problem with score $`\operatorname{Re}\langle u|v\rangle`$ for a reported complex unit vector $`u`$. Maximizing its conditional expectation gives $`\|m_x\|`$. The phase relative to the reference affects this score. Estimating a ray with high fidelity can still leave the sign of the interference unspecified.
+Thus classical optimization is precisely the estimation problem with score $`\mathrm{Re}\langle u|v\rangle`$ for a reported complex unit vector $`u`$. Maximizing its conditional expectation gives $`\|m_x\|`$. The phase relative to the reference affects this score. Estimating a ray with high fidelity can still leave the sign of the interference unspecified.
 
 ## The exact finite-sample score
 
 Decompose the training representation into the orthogonal spaces $`H_k=\mathrm{Sym}^k(V)`$ as in the [coherent construction](coherent.md). Their dimensions are $`D_k=\binom{d+k-1}{k}`$, with $`D_0=1`$. The summands are inequivalent irreducible representations of $`U(d)`$. Their distinct central phases follow from the signal counts $`k`$.
 
-Averaging any measurement-and-estimation strategy over $`U(d)`$ preserves its uniform score. Its covariant version is described by a positive seed $`\Omega`$ at a reference unit vector $`u_0`$, whose orbit supplies the measurement effects. One can work on the full unitary group, or average the seed over the stabilizer of $`u_0`$ to obtain effects indexed by the sphere. Schur's lemma gives the normalization condition $`\operatorname{Tr}\Omega_{kk}=D_k`$ for each diagonal block.
+Averaging any measurement-and-estimation strategy over $`U(d)`$ preserves its uniform score. Its covariant version is described by a positive seed $`\Omega`$ at a reference unit vector $`u_0`$, whose orbit supplies the measurement effects. One can work on the full unitary group, or average the seed over the stabilizer of $`u_0`$ to obtain effects indexed by the sphere. Schur's lemma gives the normalization condition $`\mathrm{Tr}\Omega_{kk}=D_k`$ for each diagonal block.
 
 Compute the mean score with the reported estimate fixed to $`u_0`$, integrating the unknown $`v`$ against uniform measure. The central phase average leaves only pairs of sectors $`k,k+1`$. With $`\Pi_{k+1}`$ the projection onto $`H_{k+1}`$, the Haar moment is
 
@@ -44,8 +44,8 @@ The norm of $`A_k`$ is $`1/(2D_{k+1})`$, attained on $`|u_0^k\rangle`$. The posi
 
 ```math
 \|\Omega_{k,k+1}\|_1\le
-\sqrt{\operatorname{Tr}\Omega_{kk}\,
-       \operatorname{Tr}\Omega_{k+1,k+1}} .
+\sqrt{\mathrm{Tr}\Omega_{kk}\,
+       \mathrm{Tr}\Omega_{k+1,k+1}} .
 ```
 
 Indeed the off-diagonal block is a product of the corresponding two block rows of $`\sqrt\Omega`$, one adjointed, and the trace norm of such a product is bounded by the product of their Hilbert-Schmidt norms. Including the training amplitudes and the adjoint score block, the $`k,k+1`$ contribution is at most $`\sqrt{b_kb_{k+1}}\sqrt{D_k/D_{k+1}}`$.

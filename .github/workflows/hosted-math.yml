@@ -18,14 +18,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      SOURCE_SHA: 'eefe6f1c42913a43da8a1f3393fe69effbb8163a'
+      SOURCE_SHA: 'c5fa85c7c1b9fb08956b1b65abf1ee30a75507fd'
       CHECKER: public-checker/verification/hosted_math
       OPENBLAS_NUM_THREADS: '1'
     steps:
       - name: Check out the exact scientific commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'eefe6f1c42913a43da8a1f3393fe69effbb8163a'
+          ref: 'c5fa85c7c1b9fb08956b1b65abf1ee30a75507fd'
           path: science-source
           persist-credentials: false
       - name: Check out the tested hosted renderer and checker
@@ -53,12 +53,12 @@ jobs:
           git -C science-source rev-parse 'HEAD^{tree}' | tee "$RUNNER_TEMP/evidence/science-tree.txt"
           "$RUNNER_TEMP/science-python/bin/python" science-source/verification/check_interrogation.py \
             | tee "$RUNNER_TEMP/evidence/science-verifier.txt"
-      - name: Probe the scientific overview at both widths
+      - name: Probe a previously affected proof at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           output="$RUNNER_TEMP/evidence/probe"
           if node "$CHECKER/capture_hosted_math.cjs" --root science-source \
-            --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_SHA" --page science/README.md --output "$output"; then
+            --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_SHA" --page science/coherent.md --output "$output"; then
             exit 0
           fi
           python3 - "$output" <<'PY'
@@ -108,6 +108,10 @@ jobs:
               raise SystemExit('No hosted report was produced.')
           report_path = report_dir / 'hosted-report.json'
           report = json.loads(report_path.read_text())
+          import gzip
+          encoded = base64.b64encode(gzip.compress(report_path.read_bytes(), mtime=0)).decode()
+          for offset in range(0, len(encoded), 1800):
+              print('REPORT_BYTES', offset, encoded[offset:offset+1800])
           source = os.environ['SOURCE_SHA']
           if report['revision'] != source:
               raise SystemExit('Unexpected source in report.')
@@ -189,7 +193,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hosted-probe-design-eefe6f1c42913a43da8a1f3393fe69effbb8163a
+          name: hosted-probe-design-c5fa85c7c1b9fb08956b1b65abf1ee30a75507fd
           path: ${{ runner.temp }}/evidence
           if-no-files-found: error
           retention-days: 14

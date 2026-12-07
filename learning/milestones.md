@@ -88,7 +88,7 @@ Using M06 and M19, apply trace-norm duality to the two possible idler output dif
 
 ### M21. Why must the estimator recover a phase?
 
-Using M01, M19 and M20, express the score of an estimated unit vector $`u`$ as $`\operatorname{Re}\langle u|v\rangle`$. An estimate of the correct ray with phase error $`\pi`$ reverses the detector assignment. The usual squared fidelity of rays is therefore useful for a bound and insufficient to characterize the exact score. [Directional score](../science/classical.md) · [Ray-estimation comparison](../references/README.md)
+Using M01, M19 and M20, express the score of an estimated unit vector $`u`$ as $`\mathrm{Re}\langle u|v\rangle`$. An estimate of the correct ray with phase error $`\pi`$ reverses the detector assignment. The usual squared fidelity of rays is therefore useful for a bound and insufficient to characterize the exact score. [Directional score](../science/classical.md) · [Ray-estimation comparison](../references/README.md)
 
 ### M22. What does covariance buy the optimal classical measurement?
 
