@@ -1,0 +1,195 @@
+name: Validate hosted probe-design source
+
+on:
+  pull_request:
+    branches: [research/quantum-probe-design]
+    paths: [.github/workflows/hosted-math.yml]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_SHA: 'eefe6f1c42913a43da8a1f3393fe69effbb8163a'
+      CHECKER: public-checker/verification/hosted_math
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Check out the exact scientific commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'eefe6f1c42913a43da8a1f3393fe69effbb8163a'
+          path: science-source
+          persist-credentials: false
+      - name: Check out the tested hosted renderer and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoGoKo699/Quantum-Memory-Calibration
+          ref: 5ac96ffd0d7a3d5ac96195d9b74f53f022b1a468
+          path: public-checker
+          sparse-checkout: verification/hosted_math
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the pinned dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/science-python"
+          "$RUNNER_TEMP/science-python/bin/pip" install numpy==2.2.6 Pillow==11.3.0
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Run the scientific verifier at the pinned source
+        run: |
+          test "$(git -C science-source rev-parse HEAD)" = "$SOURCE_SHA"
+          mkdir -p "$RUNNER_TEMP/evidence"
+          git -C science-source rev-parse 'HEAD^{tree}' | tee "$RUNNER_TEMP/evidence/science-tree.txt"
+          "$RUNNER_TEMP/science-python/bin/python" science-source/verification/check_interrogation.py \
+            | tee "$RUNNER_TEMP/evidence/science-verifier.txt"
+      - name: Probe the scientific overview at both widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          output="$RUNNER_TEMP/evidence/probe"
+          if node "$CHECKER/capture_hosted_math.cjs" --root science-source \
+            --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_SHA" --page science/README.md --output "$output"; then
+            exit 0
+          fi
+          python3 - "$output" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          state = json.loads((root / 'capture-state.json').read_text())
+          failures = state.get('failures', [])
+          for item in failures:
+              print('PROBE_FAILURE', item['category'], item.get('reason','')[:600])
+          if not failures or any(f['category'] != 'transport_failure' for f in failures):
+              raise SystemExit('Single-page probe failed. Inspect its saved evidence.')
+          print('Transient transport failure on the probe. The next independent full capture includes this page.')
+          PY
+      - name: Capture every Markdown page and check the hosted MathML
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          evidence="$RUNNER_TEMP/evidence"
+          capture() {
+            node "$CHECKER/capture_hosted_math.cjs" --root science-source \
+              --repository "$GITHUB_REPOSITORY" --revision "$SOURCE_SHA" "$@"
+          }
+          if capture --output "$evidence/full"; then exit 0; fi
+          python3 - "$evidence/full" <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root / 'hosted-report.json').read_text())
+          for item in report.get('failures', [])[:24]:
+              print('FULL_FAILURE', str(item)[:500])
+          state = json.loads((root / 'capture-state.json').read_text())
+          failures = state.get('failures', [])
+          if not failures or any(f['category'] != 'transport_failure' for f in failures):
+              raise SystemExit('Capture encountered a nontransport failure. Inspect the report.')
+          PY
+          sleep 8
+          capture --output "$evidence/retry" --resume-from "$evidence/full"
+      - name: Summarize structural evidence and assemble contact sheets
+        if: always()
+        run: |
+          "$RUNNER_TEMP/science-python/bin/python" - <<'PY'
+          import base64, hashlib, io, json, os
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageOps
+          evidence = Path(os.environ['RUNNER_TEMP']) / 'evidence'
+          report_dir = next((evidence / k for k in ('retry', 'full', 'probe')
+                             if (evidence / k / 'hosted-report.json').is_file()), None)
+          if report_dir is None:
+              raise SystemExit('No hosted report was produced.')
+          report_path = report_dir / 'hosted-report.json'
+          report = json.loads(report_path.read_text())
+          source = os.environ['SOURCE_SHA']
+          if report['revision'] != source:
+              raise SystemExit('Unexpected source in report.')
+          full = report_dir.name in ('retry', 'full')
+          digest = hashlib.sha256(report_path.read_bytes()).hexdigest()
+          print('HOSTED_REPORT', json.dumps(dict(source=source, tree=report['tree'], scope=report_dir.name,
+                status=report['status'], sha256=digest, pages=len(report['required_pages']),
+                checks=report['structural_comparison'], failures=report['failures'][:12])))
+          inventory = json.loads((report_dir / 'math-source.json').read_text())
+          by_path = {p['path']: p for p in inventory['pages']}
+          out = evidence / 'contact-sheets'
+          out.mkdir(exist_ok=True)
+          for viewport in report['viewports']:
+              width = viewport['width']
+              capture = json.loads((report_dir / viewport['capture_path']).read_text())
+              checks = json.loads((report_dir / viewport['result_path']).read_text())
+              print('HOSTED_VIEWPORT', width, viewport['status'], viewport['structural_matches'])
+              for failure in checks.get('failures', [])[:15]:
+                  print('CHECK_FAILURE', str(failure)[:500])
+              panels = []
+              for page in capture['pages']:
+                  label = page['path']
+                  expressions = by_path[label]['expressions']
+                  matched = sum(m['structural_match'] and not m['errors'] for m in page['math'])
+                  print('HOSTED_PAGE', width, label, 'matched', matched, 'expected', len(expressions))
+                  for err in page['errors'][:3]:
+                      print('PAGE_ERROR', label, str(err)[:300])
+                  problems = [(i, m) for i, m in enumerate(page['math']) if not m['structural_match'] or m['errors']]
+                  for i, m in problems[:3]:
+                      tex = expressions[i]['tex'] if i < len(expressions) else '[extra host]'
+                      print('EXPRESSION_ERROR', width, label, i, tex[:130], str(m['errors'])[:250])
+                  filename = page.get('artifacts', {}).get('screenshot')
+                  if not filename:
+                      continue
+                  with Image.open(report_dir / filename) as screen:
+                      source_image = screen.convert('RGB')
+                  card = Image.new('RGB', (450, 515), 'white')
+                  draw = ImageDraw.Draw(card)
+                  draw.text((4, 3), f'{label}  |  {width}px', fill='black')
+                  w, h = source_image.size
+                  overview = ImageOps.contain(source_image, (140, 475), Image.Resampling.LANCZOS)
+                  card.paste(overview, (3, 30))
+                  content_left = min(340, w // 4) if width > 1000 else w // 20
+                  content_width = min(w - content_left, 770 if width > 1000 else 680)
+                  snippet_height = min(h, int(content_width * 0.69))
+                  for index, start in enumerate((min(370, max(0, h - snippet_height)), (h - snippet_height) // 2)):
+                      crop = source_image.crop((content_left, start, content_left + content_width, start + snippet_height))
+                      card.paste(ImageOps.contain(crop, (294, 204), Image.Resampling.LANCZOS), (152, 31 + index * 224))
+                  panels.append(card)
+              for first in range(0, len(panels), 4):
+                  cards = panels[first:first + 4]
+                  sheet = Image.new('RGB', (900, 515 * ((len(cards) + 1) // 2)), '#dce1e5')
+                  for i, card in enumerate(cards):
+                      sheet.paste(card, ((i % 2) * 450, (i // 2) * 515))
+                  key = f'{width}-{1 + first // 4:02d}'
+                  sheet.save(out / f'{key}.jpg', quality=88, optimize=True)
+                  # Use independent bounded-size previews for the text-only job-log endpoint.
+                  thumb = ImageOps.contain(sheet, (730, 820), Image.Resampling.LANCZOS)
+                  quality = 52
+                  while True:
+                      buffer = io.BytesIO()
+                      thumb.save(buffer, format='JPEG', quality=quality, optimize=True)
+                      raw = buffer.getvalue()
+                      if len(raw) <= 23000: break
+                      if quality > 30:
+                          quality -= 6
+                      else:
+                          thumb = thumb.resize((int(thumb.width * .86), int(thumb.height * .86)),
+                                               Image.Resampling.LANCZOS)
+                  data = base64.b64encode(raw).decode('ascii')
+                  print('CONTACT_META', key, len(raw), hashlib.sha256(raw).hexdigest(), thumb.width, thumb.height)
+                  for i in range(0, len(data), 1536):
+                      print('CONTACT_DATA', key, i // 1536, data[i:i + 1536])
+                  print('CONTACT_END', key)
+          if not full or report['status'] != 'pass':
+              raise SystemExit('Full-source hosted review is incomplete.')
+          PY
+      - name: Save full reports, HTML, screenshots and contact sheets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-probe-design-eefe6f1c42913a43da8a1f3393fe69effbb8163a
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 14
