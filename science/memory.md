@@ -11,7 +11,7 @@ With four specimens, signal weight 1/16 and 64 signal modes, 90% correct means c
 Let $`X_v`$ be the difference of the click effects. On the retained idler, let $`A`$ and $`B`$ be the final effects for guessing plus on a click and on silence. Given a joint probe-idler state $`\rho`$, its signed contrast between the hypotheses is
 
 ```math
-\operatorname{Tr}[(X_v\otimes C)\rho],\qquad C=A-B,\qquad -I\preceq C\preceq I .
+\mathrm{Tr}[(X_v\otimes C)\rho],\qquad C=A-B,\qquad -I\preceq C\preceq I .
 ```
 
 Measure the idler before the call with effects $`(I+C)/2`$ and $`(I-C)/2`$. On the second result, reverse the relative phase between reference and signal in the prepared probe. This known unitary changes the sign of $`X_v`$ for every direction. Discard the idler and guess plus on a click. Linearity gives exactly the former contrast. This uses the binary classical-only detector output and equal sign priors. The construction can depend on flags already held by the learner.
@@ -28,7 +28,7 @@ For one of these refined outcomes $`x`$, the output of the Kraus operator lies i
 
 The right-hand side scores the **subspace**, so averaging the unknown global signal phase removes the coherence between different signal counts. One may reveal the count $`K`$ to the subspace estimator. It is binomial with parameters $`n,p`$ and leaves $`K`$ copies of the unknown signal ray. From $`k`$ identical pure copies in $`d`$ dimensions an estimator specifying a rank-$`r`$ subspace achieves mean captured squared norm at most $`(k+r)/(k+d)`$, for $`1\leq r\leq d`$.
 
-To see the latter bound, let $`E`$ be an outcome effect on the symmetric space of $`k`$ copies. For $`k\geq1`$ the posterior mean of the unknown pure projector is $`(I+k\sigma_E)/(d+k)`$, where $`\sigma_E`$ is the one-system marginal of $`E/\operatorname{Tr}E`$. This follows by contracting the symmetric Haar moment of $`k+1`$ copies against $`E`$. Taking its trace against any rank-$`r`$ projector proves the bound. For zero copies the mean is $`r/d`$. The rank-one covariant estimation measurement and a subspace containing its estimated ray saturate the separate estimation bound. This need not saturate the probe-design bound.
+To see the latter bound, let $`E`$ be an outcome effect on the symmetric space of $`k`$ copies. For $`k\geq1`$ the posterior mean of the unknown pure projector is $`(I+k\sigma_E)/(d+k)`$, where $`\sigma_E`$ is the one-system marginal of $`E/\mathrm{Tr}E`$. This follows by contracting the symmetric Haar moment of $`k+1`$ copies against $`E`$. Taking its trace against any rank-$`r`$ projector proves the bound. For zero copies the mean is $`r/d`$. The rank-one covariant estimation measurement and a subspace containing its estimated ray saturate the separate estimation bound. This need not saturate the probe-design bound.
 
 By concavity in the signal count, for $`1\leq D\leq d`$,
 

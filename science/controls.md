@@ -40,7 +40,7 @@ n_{\rm Q}=\left\lceil
 
 Thus $`n_{\rm Q}=\Theta(p^{-1}\log(1/\epsilon))`$. The [one-specimen filter](coherent.md) has the same order under these conditions.
 
-To bound the [classical benchmark](classical.md) below in copy count, let $`u`$ be a signed-vector estimate with mean score $`\gamma`$. The same measurement-and-estimation rule has mean ray fidelity at least $`\gamma^2`$, since $`\mathbb E|\langle u|v\rangle|^2\ge(\mathbb E\operatorname{Re}\langle u|v\rangle)^2`$. Ray fidelity is invariant under a global phase of $`v`$. We may therefore average that phase *for this auxiliary score*. This dephases the training state in its signal count. Supplying the count $`K\sim\mathrm{Bin}(n,p)`$ leaves $`K`$ copies of the unknown ray in dimension $`d`$.
+To bound the [classical benchmark](classical.md) below in copy count, let $`u`$ be a signed-vector estimate with mean score $`\gamma`$. The same measurement-and-estimation rule has mean ray fidelity at least $`\gamma^2`$, since $`\mathbb E|\langle u|v\rangle|^2\ge(\mathbb E\mathrm{Re}\langle u|v\rangle)^2`$. Ray fidelity is invariant under a global phase of $`v`$. We may therefore average that phase *for this auxiliary score*. This dephases the training state in its signal count. Supplying the count $`K\sim\mathrm{Bin}(n,p)`$ leaves $`K`$ copies of the unknown ray in dimension $`d`$.
 
 For $`K=k`$ copies, optimal mean ray fidelity is $`(k+1)/(k+d)`$, including the value $`1/d`$ at $`k=0`$. One way to see the bound is to pair each POVM element with a guessed direction $`u`$. The corresponding Haar-weighted input operator is the compression of $`\Pi_{k+1}/D_{k+1}`$ with $`|u\rangle`$ on its last factor, with norm at most $`1/D_{k+1}`$. The traces of the POVM elements sum to $`D_k`$. The covariant rank-one measurement attains $`D_k/D_{k+1}=(k+1)/(k+d)`$. This is the usual pure-state estimation benchmark. [Hayashi, Hashimoto and Horibe (2005)](https://doi.org/10.1103/PhysRevA.72.032325)
 
@@ -61,7 +61,7 @@ The Haar moment gives the mean estimated projector for any fixed $`g`$,
 \frac{I+L|g\rangle\langle g|}{L+d+1}.
 ```
 
-This includes random guessing when $`L=0`$. Since $`\operatorname{Tr}X_v=0`$ and $`\langle g|X_v|g\rangle=1`$, the conditional contrast is $`L/(L+d+1)`$. The resulting unconditional error obeys
+This includes random guessing when $`L=0`$. Since $`\mathrm{Tr}X_v=0`$ and $`\langle g|X_v|g\rangle=1`$, the conditional contrast is $`L/(L+d+1)`$. The resulting unconditional error obeys
 
 ```math
 1-P\le\frac{d+1}{2}\mathbb E\frac1{L+1}
