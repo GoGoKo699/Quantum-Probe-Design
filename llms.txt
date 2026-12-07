@@ -1,0 +1,16 @@
+# Quantum Probe Design
+
+One physical detector use tests a learned interference experiment. Both possible detectors share the same calibration source. Equal sign priors and worst unknown direction define the score.
+
+- README.md — principal result, 64-mode example, and reproduction command.
+- science/README.md — definitions, information boundary and theorem map.
+- science/coherent.md — signed training-state bound, adjacent-sector isometry and simple all-trials filter.
+- science/classical.md — optimal joint training measurement followed by classical records and a fresh probe.
+- science/controls.md — fixed joint probe with the true mode supplied afterwards, contrast under phase drift, and specimen-cost laws.
+- science/memory.md — idler elimination, subspace-estimation converse, cyclic compression, and the six-qubit example.
+- science/exact-memory.md — exact single-specimen tradeoff and minimum memory for attaining the unrestricted optimum.
+- learning/bridge.md — worked detector and calibration example with the selected textbook.
+- learning/milestones.md — thirty milestones from the laboratory question to the resource bounds.
+- verification/README.md — how to run the numerical checks and interpret them.
+- verification/check_interrogation.py — threshold, isometry, quadrature, idler and memory-code checks.
+- references/README.md — sources, inherited techniques and differences from earlier tasks.
